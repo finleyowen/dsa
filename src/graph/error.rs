@@ -1,7 +1,13 @@
+//! Error module
+
 use std::{error::Error, fmt::Display};
 
+/// Defines the errors that can occur when working with the graphs provided in
+/// this crate.
 #[derive(Debug)]
 pub enum GraphError {
+    /// The error that occurs when the user tries to access an index that is out
+    /// of bounds.
     IndexOutOfBounds(usize),
 }
 
