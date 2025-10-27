@@ -4,7 +4,12 @@
 //! types should implement.
 
 /// Groups together built-in traits that numeric types should implement.
+///
+/// The `Num` trait is implemented on all the built-in integer and floating
+/// point types.
 pub trait Num: Sized + PartialOrd + PartialEq {}
+
+// implemenet for integer types
 
 impl Num for i8 {}
 impl Num for i16 {}
@@ -18,7 +23,9 @@ impl Num for u32 {}
 impl Num for u64 {}
 impl Num for u128 {}
 
+impl Num for usize {}
+
+// implemenet for floating point types
+
 impl Num for f32 {}
 impl Num for f64 {}
-
-impl Num for usize {}

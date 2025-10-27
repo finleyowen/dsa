@@ -1,15 +1,17 @@
-//! Index graph module
+//! Dense indexed graph module
 //!
 //! Defines graph types whose vertices are identified exclusively
 //! by their indices in the edges array.
 
 use crate::graph::error::GraphError;
 
-pub struct DenseIndexGraph<E> {
+/// A dense graph with weight and direction whose vertices are identified
+/// exclusively by their indices in the edges array.
+pub struct IndexedDenseGraph<E> {
     edges: Vec<Vec<Option<E>>>,
 }
 
-impl<E> DenseIndexGraph<E> {
+impl<E> IndexedDenseGraph<E> {
     /// Create a new empty graph.
     pub fn new() -> Self {
         Self { edges: vec![] }
@@ -22,6 +24,11 @@ impl<E> DenseIndexGraph<E> {
         for vertex_edges in &mut self.edges {
             vertex_edges.reserve(additional);
         }
+    }
+
+    /// Get the number of vertices in the graph.
+    pub fn get_num_vertices(&self) -> usize {
+        self.edges.len()
     }
 
     /// Add a new vertex to the graph with no ingoing or outgoing edges.
@@ -42,7 +49,7 @@ impl<E> DenseIndexGraph<E> {
 
     /// Get an edge connecting two vertices (given as indices).
     ///
-    /// Panics if either vertex (index) don't exist.
+    /// Panics if either vertex (index) doesn't exist.
     pub fn get_edge(&self, from: usize, to: usize) -> &Option<E> {
         &self.edges[from][to]
     }
@@ -72,7 +79,7 @@ impl<E> DenseIndexGraph<E> {
 
     /// Set the value of an edge connecting two vertices (given as indices).
     ///
-    /// Returns `None` if either index doesn't exist, else `Some(())`.
+    /// Returns `Err` if either index doesn't exist, else `Some(())`.
     pub fn set_edge_checked(&mut self, from: usize, to: usize, e: E) -> Result<(), GraphError> {
         if let Some(vertex_edges) = self.edges.get_mut(from) {
             if to < vertex_edges.len() {
@@ -102,7 +109,7 @@ impl<E> DenseIndexGraph<E> {
     /// Get the edges that travel from a vertex (given as an index) to other
     /// vertices.
     ///
-    /// Returns `None` if the vertex (index) doesn't exist.
+    /// Returns `Err` if the vertex (index) doesn't exist.
     pub fn get_outgoing_edges_checked(&self, from: usize) -> Result<Vec<&E>, GraphError> {
         if from < self.edges.len() {
             return Ok(self.get_outgoing_edges(from));
@@ -115,11 +122,11 @@ impl<E> DenseIndexGraph<E> {
 
 #[cfg(test)]
 mod tests {
-    use crate::graph::index::DenseIndexGraph;
+    use crate::graph::dense::indexed::IndexedDenseGraph;
 
     #[test]
-    fn basic_graph_test() {
-        let mut g: DenseIndexGraph<i8> = DenseIndexGraph::new();
+    fn basic_indexed_graph_test() {
+        let mut g: IndexedDenseGraph<i8> = IndexedDenseGraph::new();
 
         g.reserve(4);
 
@@ -127,10 +134,10 @@ mod tests {
             g.add_vertex();
         }
 
-        g.set_edge(0, 1, 5);
-        g.set_edge(1, 2, 5);
-        g.set_edge(0, 3, 2);
-        g.set_edge(3, 2, 2);
+        assert!(g.set_edge_checked(0, 1, 5).is_ok());
+        assert!(g.set_edge_checked(1, 2, 5).is_ok());
+        assert!(g.set_edge_checked(0, 3, 2).is_ok());
+        assert!(g.set_edge_checked(3, 2, 2).is_ok());
 
         let empty: Vec<&i8> = vec![];
         assert!(g.get_outgoing_edges(0) == vec![&5, &2]);
