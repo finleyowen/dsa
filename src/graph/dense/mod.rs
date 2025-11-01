@@ -1,5 +1,5 @@
 //! Dense graph module
-
+//!
 mod hashed;
 mod indexed;
 
