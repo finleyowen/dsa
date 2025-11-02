@@ -1,3 +1,7 @@
+//! Breadth-first search module
+//!
+//! Implements breadth-first search over a dense indexed graph
+
 use crate::{graph::dense::indexed::IndexedDenseGraph, num::Num, queue::Queue};
 
 impl<E: Num> IndexedDenseGraph<E> {
@@ -14,7 +18,7 @@ impl<E: Num> IndexedDenseGraph<E> {
     ///
     /// If the element in position `0` in the array `Some`, it contains the
     /// the number of other vertices the algorithm visited before vertex `0`.
-    pub fn bfs(&self, start: usize) -> Vec<Option<usize>> {
+    pub fn bfs_it(&self, start: usize) -> Vec<Option<usize>> {
         let n = self.get_num_vertices();
 
         let mut q: Queue<usize> = Queue::new();
@@ -63,7 +67,7 @@ mod tests {
         g.set_edge(5, 8, 5);
         g.set_edge(6, 9, 5);
 
-        let visited = g.bfs(0);
+        let visited = g.bfs_it(0);
         // expected values are just 0..9
 
         for i in 0..9 {

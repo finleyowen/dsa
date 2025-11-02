@@ -1,3 +1,7 @@
+//! Breadth-first search module
+//!
+//! Implements breadth-first search over a dense indexed graph
+
 use crate::graph::dense::indexed::IndexedDenseGraph;
 use crate::num::Num;
 
