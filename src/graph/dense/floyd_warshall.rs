@@ -5,39 +5,10 @@
 
 use std::fmt::Debug;
 
-use crate::{graph::dense::indexed::IndexedDenseGraph, num::Num};
-
-/// Returns the sum of two edges only if they both not exist, otherwise
-/// returns `None`.
-fn add_if<E: Num>(a: &Option<E>, b: &Option<E>) -> Option<E> {
-    if let Some(a_val) = a {
-        if let Some(b_val) = b {
-            // a and b both exist
-            return Some(a_val.clone() + b_val.clone());
-        }
-    }
-    None
-}
-
-/// Returns the minimum of two edges if they both exist, the edge that exists
-/// if only one edge exists, otherwise `None`.
-fn min_if<E: Num>(a: &Option<E>, b: &Option<E>) -> Option<E> {
-    if let Some(a_val) = &a {
-        if let Some(b_val) = &b {
-            if a_val < b_val {
-                // a < b
-                return a.clone();
-            } else {
-                // b < a
-                return b.clone();
-            }
-        }
-        // a exists, b doesn't
-        return a.clone();
-    }
-    // a doesn't exist, b may or may not
-    return b.clone();
-}
+use crate::{
+    graph::dense::indexed::IndexedDenseGraph,
+    num::{Num, add_if, min_if},
+};
 
 impl<E: Num + Debug> IndexedDenseGraph<E> {
     /// Runs Floyd and Warshall's all pairs shortest path algorithm over the

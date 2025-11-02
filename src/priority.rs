@@ -95,6 +95,28 @@ impl<T: PartialOrd> PriorityQueue<T> {
             index = favourite_child;
         }
     }
+
+    /// Update the priority of an item in the queue.
+    ///
+    /// Returns a boolean indicating whether the update was successful. Will
+    /// return `false` if no items in the queue match the predicate.
+    pub fn update<F>(&mut self, predicate: F, new: T) -> bool
+    where
+        F: Fn(&T) -> bool,
+    {
+        if let Some(index) = self.heap.iter().position(predicate) {
+            self.heap[index] = new;
+            self.upheap(index);
+            self.downheap(index);
+            return true;
+        }
+        false
+    }
+
+    /// Returns a boolean indicating whether the queue is empty.
+    pub fn is_empty(&self) -> bool {
+        self.heap.is_empty()
+    }
 }
 
 #[cfg(test)]
