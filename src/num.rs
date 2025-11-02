@@ -3,11 +3,13 @@
 //! Defines the `Num` trait that groups together built-in traits that numeric
 //! types should implement.
 
+use std::ops::Add;
+
 /// Groups together built-in traits that numeric types should implement.
 ///
 /// The `Num` trait is implemented on all the built-in integer and floating
 /// point types.
-pub trait Num: Sized + PartialOrd + PartialEq {}
+pub trait Num: Sized + PartialOrd + PartialEq + Clone + Add<Output = Self> {}
 
 // implemenet for integer types
 

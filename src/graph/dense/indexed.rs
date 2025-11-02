@@ -134,6 +134,20 @@ impl<E> IndexedDenseGraph<E> {
     //
 }
 
+impl<E: Clone> IndexedDenseGraph<E> {
+    /// Clones the sub-arrays of the edges array. Performs a deep clone if 
+    pub fn clone_edges(&self) -> Vec<Vec<Option<E>>> {
+        let mut ret = vec![];
+        ret.reserve_exact(self.get_num_vertices());
+
+        for v_edges in &self.edges {
+            ret.push(v_edges.clone());
+        }
+
+        ret
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use crate::graph::dense::indexed::IndexedDenseGraph;
