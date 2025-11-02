@@ -30,4 +30,9 @@ impl<T> Queue<T> {
     pub fn deq(&mut self) -> Option<T> {
         self.ls.pop_front()
     }
+
+    /// Returns a boolean indicating whether the queue is empty.
+    pub fn is_empty(&self) -> bool {
+        return self.ls.is_empty();
+    }
 }

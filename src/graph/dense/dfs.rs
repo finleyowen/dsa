@@ -2,8 +2,19 @@ use crate::graph::dense::indexed::IndexedDenseGraph;
 use crate::num::Num;
 
 impl<E: Num> IndexedDenseGraph<E> {
-    /// Perform a recursive depth-first-search on the graph. Returns an array
-    /// indicating the order in which nodes were visited by the search.
+    /// Perform a recursive depth-first-search on the graph starting at the
+    /// vertex (index) `start`.
+    ///
+    /// Returns an array indicating the order in which the algorithm visited each
+    /// vertex.
+    ///
+    /// If the graph is fully connected, all values in the visited array will be
+    /// `Some`. Otherwise, the visited array will contain `None` in all the
+    /// indices whose corresponding vertices cannot be reached from the starting
+    /// vertex.
+    ///
+    /// If the element in position `i` in the array `Some`, it contains the
+    /// the number of other vertices the algorithm visited before vertex `i`.
     pub fn dfs_rec(&self, start: usize) -> Vec<Option<usize>> {
         let n = self.get_num_vertices();
         let mut visited: Vec<Option<usize>> = vec![None; n];
@@ -50,10 +61,10 @@ mod tests {
         g.set_edge(6, 9, 5);
 
         let visited = g.dfs_rec(0);
-        let expected_visited = vec![0, 1, 4, 7, 2, 5, 8, 3, 6, 9];
+        let expected_visit_order = vec![0, 1, 4, 7, 2, 5, 8, 3, 6, 9];
 
         for i in 0..9 {
-            assert!(visited[i] == Some(expected_visited[i]));
+            assert!(visited[i] == Some(expected_visit_order[i]));
         }
     }
 }
