@@ -1,7 +1,5 @@
 //! Dense graph module
 //!
-mod hashed;
-mod indexed;
-
-pub use hashed::DenseGraph;
-pub use indexed::IndexedDenseGraph;
+pub mod dfs;
+pub mod hashed;
+pub mod indexed;

@@ -105,6 +105,8 @@ impl<V: Hash + Eq, E> DenseGraph<V, E> {
         }
         Err(GraphError::VertexDoesNotExist)
     }
+
+    //
 }
 
 #[cfg(test)]

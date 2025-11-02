@@ -117,6 +117,20 @@ impl<E> IndexedDenseGraph<E> {
         Err(GraphError::IndexOutOfBounds(from))
     }
 
+    /// Get the vertices (indices) connected to edges that travel from a given
+    /// vertex (index).
+    pub fn get_outgoing_neighbours(&self, from: usize) -> Vec<usize> {
+        let mut res = vec![];
+
+        for i in 0..self.get_num_vertices() {
+            if self.get_edge(from, i).is_some() {
+                res.push(i);
+            }
+        }
+
+        res
+    }
+
     //
 }
 
