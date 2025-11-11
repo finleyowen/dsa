@@ -18,7 +18,10 @@ impl<E: Num> PartialEq for PriorityItem<E> {
 
 impl<E: Num> PartialOrd for PriorityItem<E> {
     fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        self.1.partial_cmp(&other.1)
+        if let Some(cmp) = self.1.partial_cmp(&other.1) {
+            return Some(cmp.reverse());
+        }
+        None
     }
 }
 
